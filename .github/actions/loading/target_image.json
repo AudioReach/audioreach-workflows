@@ -69,5 +69,45 @@
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": false,
     "Disabled_repos": []
+  },
+  "glymur-crd": {
+    "Test_file": "ci/glymur-crd.yml",
+    "SDK_name": "sdk-glymur-crd.sh",
+    "Image_name": "glymur-crd",
+    "Machine_name": "glymur-crd",
+    "Build_script": "ci/glymur_build.sh",
+    "Build_args": "ci/build_options.txt",
+    "Testing_enabled": false,
+    "Disabled_repos": []
+  },
+  "iq-615-evk": {
+    "Test_file": "ci/iq-615-evk.yml",
+    "SDK_name": "sdk-iq-615-evk.sh",
+    "Image_name": "iq-615-evk",
+    "Machine_name": "iq-615-evk",
+    "Build_script": "ci/talos_build.sh",
+    "Build_args": "ci/build_options.txt",
+    "Testing_enabled": false,
+    "Disabled_repos": []
+  },
+  "shikra-evk": {
+    "Test_file": "ci/shikra-evk.yml",
+    "SDK_name": "sdk-shikra-evk.sh",
+    "Image_name": "shikra-evk",
+    "Machine_name": "shikra-evk",
+    "Build_script": "ci/shikara_build.sh",
+    "Build_args": "ci/build_options.txt",
+    "Testing_enabled": false,
+    "Disabled_repos": []
+  },
+  "nord-rrd": {
+    "Test_file": "ci/nord-rrd.yml",
+    "SDK_name": "sdk-nord-rrd.sh",
+    "Image_name": "nord-rrd",
+    "Machine_name": "nord-rrd",
+    "Build_script": "ci/nord_build.sh",
+    "Build_args": "ci/build_options.txt",
+    "Testing_enabled": false,
+    "Disabled_repos": []
   }
 }
