@@ -87,7 +87,7 @@
     "Machine_name": "iq-615-evk",
     "Build_script": "ci/talos_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   },
   "shikra-evk": {
