@@ -57,7 +57,7 @@
     "Machine_name": "sm8750-mtp",
     "Build_script": "ci/pkl_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   },
   "kaanapali-mtp": {
@@ -67,7 +67,7 @@
     "Machine_name": "kaanapali-mtp",
     "Build_script": "ci/knp_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   },
   "glymur-crd": {
@@ -77,7 +77,7 @@
     "Machine_name": "glymur-crd",
     "Build_script": "ci/glymur_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   },
   "iq-615-evk": {
@@ -97,7 +97,7 @@
     "Machine_name": "shikra-evk",
     "Build_script": "ci/shikara_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   },
   "nord-rrd": {
@@ -107,7 +107,7 @@
     "Machine_name": "nord-rrd",
     "Build_script": "ci/nord_build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": false,
+    "Testing_enabled": true,
     "Disabled_repos": []
   }
 }
