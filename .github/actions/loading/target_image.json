@@ -1,85 +1,4 @@
 {
-  "rb3gen2-core-kit-6.18": {
-    "Test_file": "ci/lava/rb3gen2-core-kit-6.18/boot.yaml",
-    "SDK_name": "sdk-rb3gen2-core-kit-6.18.sh",
-    "Image_name": "rb3gen2-core-kit-6.18",
-    "Meta_audioreach_branch": "wrynose",
-    "Machine_name": "rb3gen2-core-kit",
-    "Build_script": "ci/build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "rb3gen2-core-kit": {
-    "Test_file": "ci/lava/rb3gen2-core-kit/boot.yaml",
-    "SDK_name": "sdk-rb3gen2-core-kit.sh",
-    "Image_name": "rb3gen2-core-kit",
-    "Machine_name": "rb3gen2-core-kit",
-    "Build_script": "ci/build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "8275-evk": {
-    "Test_file": "ci/lava/iq-8275-evk/boot.yaml~",
-    "SDK_name": "sdk-iq-8275-evk.sh",
-    "Image_name": "iq-8275-evk",
-    "Machine_name": "8275-evk",
-    "Build_script": "ci/build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "9075-evk": {
-    "Test_file": "ci/lava/iq-9075-evk/boot.yaml",
-    "SDK_name": "sdk-iq-9075-evk.sh",
-    "Image_name": "iq-9075-evk",
-    "Machine_name": "9075-evk",
-    "Build_script": "ci/build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "raspberrypi4": {
-    "Test_file": "ci/raspberrypi4.yml",
-    "SDK_name": "sdk-raspberrypi4.sh",
-    "Image_name": "raspberrypi4",
-    "Machine_name": "raspberrypi4",
-    "Build_script": "ci/rpi_build.sh",
-    "Build_args": "ci/rpi_build_options.txt",
-    "Testing_enabled": false,
-    "Disabled_repos": ["audioreach-pal", "audioreach-audio-utils"]
-  },
-  "sm8750-mtp": {
-    "Test_file": "ci/sm8750-mtp.yml",
-    "SDK_name": "sdk-sm8750-mtp.sh",
-    "Image_name": "sm8750-mtp",
-    "Machine_name": "sm8750-mtp",
-    "Build_script": "ci/pkl_build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "kaanapali-mtp": {
-    "Test_file": "ci/kaanapali-mtp.yml",
-    "SDK_name": "sdk-kaanapali-mtp.sh",
-    "Image_name": "kaanapali-mtp",
-    "Machine_name": "kaanapali-mtp",
-    "Build_script": "ci/knp_build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "glymur-crd": {
-    "Test_file": "ci/glymur-crd.yml",
-    "SDK_name": "sdk-glymur-crd.sh",
-    "Image_name": "glymur-crd",
-    "Machine_name": "glymur-crd",
-    "Build_script": "ci/glymur_build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
   "iq-615-evk": {
     "Test_file": "ci/iq-615-evk.yml",
     "SDK_name": "sdk-iq-615-evk.sh",
@@ -96,16 +15,6 @@
     "Image_name": "shikra-evk",
     "Machine_name": "shikra-evk",
     "Build_script": "ci/shikara_build.sh",
-    "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
-    "Disabled_repos": []
-  },
-  "nord-rrd": {
-    "Test_file": "ci/nord-rrd.yml",
-    "SDK_name": "sdk-nord-rrd.sh",
-    "Image_name": "nord-rrd",
-    "Machine_name": "nord-rrd",
-    "Build_script": "ci/nord_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
