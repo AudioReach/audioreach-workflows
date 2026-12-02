@@ -269,35 +269,3 @@ runs:
         save_result_as_artifact: true
         save_job_details: true
         result_file_name: ${{ inputs.image_name }}
-
-    - name: Update summary
-      if: always()
-      shell: bash
-      env:
-        STEP_SUMMARY: "${{ github.step_summary }}"
-        INPUT_IMAGE_NAME: "${{ inputs.image_name }}"
-        INPUT_MACHINE_NAME: "${{ inputs.machine_name }}"
-        INPUT_TESTPLAN: "${{ inputs.testplan }}"
-        SUBMIT_OUTCOME: "${{ steps.submit-job.outcome }}"
-        FIRST_JOB: "${{ steps.generate-jobs.outputs.first_job }}"
-      run: |
-        set -euo pipefail
-        {
-          printf '## LAVA Test Job Summary\n\n'
-          printf '**Image:** `%s`\n' "${INPUT_IMAGE_NAME}"
-          printf '**Machine:** `%s`\n' "${INPUT_MACHINE_NAME}"
-          printf '**Test Plan:** `%s`\n\n' "${INPUT_TESTPLAN}"
-
-          outcome="${SUBMIT_OUTCOME:-skipped}"
-          if [ "${outcome}" = "success" ]; then
-            printf ':heavy_check_mark: LAVA job submitted successfully\n'
-          elif [ "${outcome}" = "skipped" ]; then
-            printf ':warning: LAVA job submission was skipped (no jobs generated)\n'
-          else
-            printf ':x: LAVA job submission failed\n'
-          fi
-
-          if [ -n "${FIRST_JOB:-}" ]; then
-            printf '\n**Submitted Job:** `%s`\n' "${FIRST_JOB}"
-          fi
-        } >> "${STEP_SUMMARY}"
