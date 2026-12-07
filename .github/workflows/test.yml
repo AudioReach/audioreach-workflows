@@ -121,8 +121,9 @@ jobs:
             const urls = JSON.parse(process.env.BUILD_URLS_JSON)
             const image = process.env.IMAGE_NAME
 
-            const key = `presigned_url_${image}.txt`
-            const matched = urls[key]
+            // Prefer the artifacts gateway URL; runs from before it was
+            // added only have the presigned URL
+            const matched = urls[`lava_url_${image}.txt`] || urls[`presigned_url_${image}.txt`]
 
             if (!matched) {
               throw new Error(`No exact build URL found for image: ${image}`)

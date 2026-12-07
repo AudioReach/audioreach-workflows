@@ -12,8 +12,15 @@ inputs:
 
   # Build URL
   build_url:
-    description: 'Presigned URL for the build artifact'
+    description: 'URL of the build artifact (artifacts gateway URL, or presigned S3 URL from older runs)'
     required: true
+
+  # Artifact downloads in the LAVA job go through the gateway, which
+  # authenticates the LAVA remote artifact token sent in the auth header
+  audio_clips_url:
+    description: 'URL of the AudioClips archive (through the gateway)'
+    required: false
+    default: 'https://qli-prod-artifacts.qualcomm.com/qli-prd-audior-gh-artifacts/AudioReach/AudioClips/AudioClips.tar.gz'
 
   # LAVA configuration
   distro_name:
@@ -100,6 +107,7 @@ runs:
         INPUT_IMAGE_NAME: "${{ inputs.image_name }}"
         INPUT_MACHINE_NAME: "${{ inputs.machine_name }}"
         INPUT_BUILD_URL: "${{ inputs.build_url }}"
+        INPUT_AUDIO_CLIPS_URL: "${{ inputs.audio_clips_url }}"
         INPUT_PREFIX: "${{ inputs.prefix }}"
         INPUT_RUN_ID: "${{ inputs.run_id }}"
         INPUT_RUN_ATTEMPT: "${{ inputs.run_attempt }}"
@@ -167,8 +175,11 @@ runs:
           printf 'OS_INFO=%s\n' "qcom-distro"
           printf 'BUILD_NUMBER=%s\n' "${INPUT_RUN_ID}-${INPUT_RUN_ATTEMPT}"
           printf 'DOCKER_IMAGE_POSTPROCESS=%s\n' "ghcr.io/foundriesio/lava-lmp-sign:main"
-          printf 'AUTH_HEADER_NAME=%s\n' "Authentication"
-          printf 'AUTH_HEADER_TOKEN=%s\n' "Q_GITHUB_TOKEN"
+          # LAVA swaps the token name for the secret when downloading; the
+          # gateway checks it, so the job carries no presigned credentials
+          printf 'AUTH_HEADER_NAME=%s\n' "QLIAuthorization"
+          printf 'AUTH_HEADER_TOKEN=%s\n' "Q_QLI_S3_TOKEN"
+          printf 'AUDIO_CLIPS_URL=%s\n' "${INPUT_AUDIO_CLIPS_URL}"
           printf 'TEST_DEFINITIONS_REPOSITORY=%s\n' "https://github.com/qualcomm-linux/qcom-linux-testkit/"
           printf 'FLASHER_DEVICE_TYPE=%s\n' "qcs"
           printf 'AUDIO_CLIPS_BASE_DIR=%s\n' "/home/AudioClips/"

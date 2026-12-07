@@ -30,6 +30,10 @@ inputs:
     description: Upload location
     required: false
     default: ${{ github.repository_owner }}/${{ github.event.repository.name }}/${{ github.run_id }}-${{ github.run_attempt }}/
+  artifacts_gateway:
+    description: Base URL of the S3 artifacts gateway that LAVA downloads uploaded files through
+    required: false
+    default: https://qli-prod-artifacts.qualcomm.com
 
 runs:
   using: "composite"
@@ -46,6 +50,7 @@ runs:
         INPUT_S3_BUCKET: ${{ inputs.s3_bucket }}
         INPUT_DOWNLOAD_FILENAME: ${{ inputs.download_filename }}
         INPUT_DOWNLOAD_LATEST: ${{ inputs.download_latest }}
+        INPUT_ARTIFACTS_GATEWAY: ${{ inputs.artifacts_gateway }}
         WORKSPACE_DIR: ${{ github.workspace }}
         IMAGE_NAME: ${{ env.IMAGE_NAME }}
       run: |
@@ -75,6 +80,13 @@ runs:
             # Also write the URL into a uniquely named file for artifact download
             mkdir -p "${WORKSPACE_DIR}/presigned_urls"
             echo "${presigned_url}" > "${WORKSPACE_DIR}/presigned_urls/presigned_url_${IMAGE_NAME}.txt"
+
+            # URL for LAVA: fetched through the artifacts gateway, which
+            # authenticates the job's token, so it needs no presigning
+            lava_url="${INPUT_ARTIFACTS_GATEWAY%/}/${INPUT_S3_BUCKET}/${location_prefix}${UPLOAD_LOCATION}${IMAGE_NAME}/$filename"
+            echo "LAVA URL: $lava_url"
+            echo "lava_url=${lava_url}" >> "$GITHUB_OUTPUT"
+            echo "${lava_url}" > "${WORKSPACE_DIR}/presigned_urls/lava_url_${IMAGE_NAME}.txt"
             ;;
           download)
             download_key="${location_prefix}${INPUT_DOWNLOAD_FILENAME}"
@@ -126,5 +138,9 @@ runs:
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: presigned_url_${{ env.IMAGE_NAME }}.txt
-        path: ${{ github.workspace }}/presigned_urls/presigned_url_${{ env.IMAGE_NAME }}.txt
+        # The LAVA URL rides in the same artifact, so callers that download
+        # presigned_url_*.txt pass it on to test.yml unchanged
+        path: |
+          ${{ github.workspace }}/presigned_urls/presigned_url_${{ env.IMAGE_NAME }}.txt
+          ${{ github.workspace }}/presigned_urls/lava_url_${{ env.IMAGE_NAME }}.txt
         retention-days: 1

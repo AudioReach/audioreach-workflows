@@ -119,13 +119,15 @@ This repository uses several custom GitHub Actions under `.github/actions/`.
 - `download_filename` (**required**, default: `''`): Name of the file to download or upload
 - `location` (**required**, default: `''`): Location (folder path) in the S3 bucket
 - `mode` (**required**, default: `upload`): Operation mode, either `upload` or `download`
+- `artifacts_gateway` (optional, default: `https://qli-prod-artifacts.qualcomm.com`): Base URL of the S3 artifacts gateway that LAVA downloads uploaded files through
 
 **Behavior:**
-- In `upload` mode, uploads the specified file to S3 and generates a pre-signed URL (saved as `presigned_url.txt`).
+- In `upload` mode, uploads the specified file to S3 and generates a pre-signed URL (saved as `presigned_url.txt`), plus the URL of the file through the artifacts gateway for LAVA (`<artifacts_gateway>/<s3_bucket>/<key>`, saved as `lava_url_<IMAGE_NAME>.txt`).
 - In `download` mode, downloads the specified file from S3 and sets permissions.
 
 **Outputs:**
 - `presigned_url.txt` (artifact, upload mode only): Contains the pre-signed URL for the uploaded file.
+- `lava_url_<IMAGE_NAME>.txt` (in the same artifact): Contains the artifacts gateway URL for the uploaded file, which `test.yml` prefers over the pre-signed URL.
 
 ---
 
