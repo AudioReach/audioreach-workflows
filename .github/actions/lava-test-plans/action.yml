@@ -89,7 +89,7 @@ runs:
       with:
         repository: qualcomm-linux-stg/lava-test-plans
         path: lava-test-plans
-        ref: sample
+        ref: gateway-headers
         persist-credentials: false
 
     - name: Setup Python
