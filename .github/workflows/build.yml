@@ -111,7 +111,7 @@ jobs:
 
       - name: Pull SDK sh file
         id: pull_sdk
-        uses: AudioReach/audioreach-workflows/.github/actions/aws-s3-exchanger@master
+        uses: AudioReach/audioreach-workflows/.github/actions/aws-s3-exchanger@test-gateway
         with:
           s3_bucket: qli-prd-audior-gh-artifacts
           download_filename: ${{ env.SDK_NAME }}
