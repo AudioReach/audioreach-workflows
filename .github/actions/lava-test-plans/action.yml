@@ -180,6 +180,9 @@ runs:
           printf 'AUTH_HEADER_NAME=%s\n' "QLIAuthorization"
           printf 'AUTH_HEADER_TOKEN=%s\n' "Q_QLI_S3_TOKEN"
           printf 'AUDIO_CLIPS_URL=%s\n' "${INPUT_AUDIO_CLIPS_URL}"
+          # qdl.jinja2 decides the overlay headers before master.jinja2 turns
+          # use_download_headers on, so AudioClips would be fetched without it
+          printf 'overlay_use_download_headers=%s\n' "true"
           printf 'TEST_DEFINITIONS_REPOSITORY=%s\n' "https://github.com/qualcomm-linux/qcom-linux-testkit/"
           printf 'FLASHER_DEVICE_TYPE=%s\n' "qcs"
           printf 'AUDIO_CLIPS_BASE_DIR=%s\n' "/home/AudioClips/"
