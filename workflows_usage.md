@@ -127,14 +127,16 @@ This repository uses several custom GitHub Actions under `.github/actions/`.
 - `download_latest` (optional, default: `'false'`): Set to `'true'` to select the most recently modified object with the exact filename under `location`.
 - `location` (**required**, default: `''`): Location (folder path) in the S3 bucket, or the search prefix when `download_latest` is enabled.
 - `mode` (**required**, default: `upload`): Operation mode, either `upload` or `download`
+- `artifacts_gateway` (optional, default: `https://qli-prod-artifacts.qualcomm.com`): Base URL of the S3 artifacts gateway that LAVA downloads uploaded files through
 
 **Behavior:**
-- In `upload` mode, uploads the specified file to S3 and generates a pre-signed URL (saved as `presigned_url.txt`).
+- In `upload` mode, uploads the specified file to S3 and generates a pre-signed URL (saved as `presigned_url.txt`), plus the URL of the file through the artifacts gateway for LAVA (`<artifacts_gateway>/<s3_bucket>/<key>`, saved as `lava_url_<IMAGE_NAME>.txt`).
 - In `download` mode, downloads the specified file from S3 and sets permissions.
 - With `download_latest: 'true'`, searches all listing pages, matches the exact basename (keeping variants such as `rb3gen2-core-kit` and `rb3gen2-core-kit-6.18` separate), and fails if no matching object exists. This requires `jq` on the runner and `s3:ListBucket` access to the prefix, in addition to `s3:GetObject` for downloading.
 
 **Outputs:**
 - `presigned_url.txt` (artifact, upload mode only): Contains the pre-signed URL for the uploaded file.
+- `lava_url_<IMAGE_NAME>.txt` (in the same artifact): Contains the artifacts gateway URL for the uploaded file, which `test.yml` prefers over the pre-signed URL.
 
 ---
 
