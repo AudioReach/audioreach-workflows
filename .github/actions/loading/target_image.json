@@ -5,7 +5,7 @@
     "Image_name": "rb3gen2-core-kit-6.18",
     "Meta_audioreach_branch": "wrynose",
     "Machine_name": "rb3gen2-core-kit",
-    "Build_script": "ci/build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -15,7 +15,7 @@
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
     "Image_name": "rb3gen2-core-kit",
     "Machine_name": "rb3gen2-core-kit",
-    "Build_script": "ci/build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -25,7 +25,7 @@
     "SDK_name": "sdk-iq-8275-evk.sh",
     "Image_name": "iq-8275-evk",
     "Machine_name": "8275-evk",
-    "Build_script": "ci/build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -35,7 +35,7 @@
     "SDK_name": "sdk-iq-9075-evk.sh",
     "Image_name": "iq-9075-evk",
     "Machine_name": "9075-evk",
-    "Build_script": "ci/build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -55,7 +55,7 @@
     "SDK_name": "sdk-sm8750-mtp.sh",
     "Image_name": "sm8750-mtp",
     "Machine_name": "sm8750-mtp",
-    "Build_script": "ci/pkl_build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -65,7 +65,7 @@
     "SDK_name": "sdk-kaanapali-mtp.sh",
     "Image_name": "kaanapali-mtp",
     "Machine_name": "kaanapali-mtp",
-    "Build_script": "ci/knp_build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -75,7 +75,7 @@
     "SDK_name": "sdk-glymur-crd.sh",
     "Image_name": "glymur-crd",
     "Machine_name": "glymur-crd",
-    "Build_script": "ci/glymur_build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
@@ -85,7 +85,7 @@
     "SDK_name": "sdk-iq-615-evk.sh",
     "Image_name": "iq-615-evk",
     "Machine_name": "iq-615-evk",
-    "Build_script": "ci/talos_build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": false,
     "Disabled_repos": []
@@ -95,8 +95,8 @@
     "SDK_name": "sdk-shikra-evk.sh",
     "Image_name": "shikra-evk",
     "Machine_name": "shikra-evk",
-    "Build_script": "ci/shikara_build.sh",
-    "Build_args": "ci/build_options.txt",
+    "Build_script": "ci/qcom_build.sh",
+    "Build_args": "ci/shikra_build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
   },
@@ -105,7 +105,7 @@
     "SDK_name": "sdk-nord-rrd.sh",
     "Image_name": "nord-rrd",
     "Machine_name": "nord-rrd",
-    "Build_script": "ci/nord_build.sh",
+    "Build_script": "ci/qcom_build.sh",
     "Build_args": "ci/build_options.txt",
     "Testing_enabled": true,
     "Disabled_repos": []
