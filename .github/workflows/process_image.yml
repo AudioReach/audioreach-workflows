@@ -47,6 +47,13 @@ on:
         type: string
         description: JSON string for the build matrix
 
+# A new push to a pull request supersedes the run of the previous one, so
+# stop it instead of paying for image processing nobody will use. Runs for
+# other events get a group of their own and are never cancelled.
+concurrency:
+  group: process-image-${{ github.workflow }}-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # The repacked image of a target is only used by the tests on the boards,
   # so a target without tests is not processed.
