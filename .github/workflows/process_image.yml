@@ -48,7 +48,28 @@ on:
         description: JSON string for the build matrix
 
 jobs:
+  # The repacked image of a target is only used by the tests on the boards,
+  # so a target without tests is not processed.
+  filter_tested:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      test_matrix: ${{ steps.filter.outputs.test_matrix }}
+    steps:
+      - name: Keep the targets that are tested
+        id: filter
+        shell: bash
+        env:
+          BUILD_MATRIX: ${{ inputs.build_matrix }}
+        run: |
+          set -euo pipefail
+          filtered="$(jq -c 'map(select(.testing_enabled == true))' <<< "${BUILD_MATRIX}")"
+          jq . <<< "${filtered}"
+          echo "test_matrix=${filtered}" >> "${GITHUB_OUTPUT}"
+
   process_image:
+    needs: filter_tested
+    if: ${{ needs.filter_tested.outputs.test_matrix != '[]' }}
     runs-on:
       group: GHA-AudioReach-SelfHosted-RG
       labels: [ self-hosted, self-hosted, audior-prd-u2204-x64-large-od-ephem ]
@@ -56,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build_matrix: ${{ fromJSON(inputs.build_matrix) }}
+        build_matrix: ${{ fromJSON(needs.filter_tested.outputs.test_matrix) }}
 
     env:
       IMAGE_NAME: ${{ matrix.build_matrix.image_name }}
