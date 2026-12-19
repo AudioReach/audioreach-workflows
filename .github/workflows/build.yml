@@ -80,6 +80,13 @@ on:
         default: AudioReach/meta-audioreach/post_merge_build
 
 
+# A new push to a pull request supersedes the run of the previous one, so
+# stop it instead of paying for builds nobody will use. Runs for other
+# events get a group of their own and are never cancelled.
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Installing the SDK and running the build is most of the cost of a target,
   # and targets that agree on the SDK, the build script and the build
