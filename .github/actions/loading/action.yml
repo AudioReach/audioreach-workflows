@@ -83,13 +83,18 @@ runs:
                   continue;
                 }
 
+                // A repository that builds against the kernel of the board,
+                // such as the kernel modules, needs the SDK of that board
+                // and not the SDK that the userspace repositories share.
+                const sdkName = (cfg.Repo_SDK_names || {})[currentRepo] || cfg.SDK_name;
+
                 // Targets that agree on the SDK, the build script and its
                 // arguments run the same build on the same sources, so they
                 // can share one build under this key.
                 const buildKey = crypto
                   .createHash('sha256')
                   .update(JSON.stringify([
-                    cfg.SDK_name,
+                    sdkName,
                     cfg.Meta_audioreach_branch || '',
                     cfg.Build_script,
                     buildArgs
@@ -101,7 +106,7 @@ runs:
                   target,
                   target_name: target,
                   test_file: cfg.Test_file,
-                  sdk_name: cfg.SDK_name,
+                  sdk_name: sdkName,
                   image_name: cfg.Image_name,
                   machine_name: cfg.Machine_name,
                   build_script: cfg.Build_script,

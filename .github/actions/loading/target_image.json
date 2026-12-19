@@ -23,6 +23,7 @@
   "8275-evk": {
     "Test_file": "ci/lava/iq-8275-evk/boot.yaml~",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-iq-8275-evk.sh" },
     "Image_name": "iq-8275-evk",
     "Machine_name": "8275-evk",
     "Build_script": "ci/build.sh",
@@ -33,6 +34,7 @@
   "9075-evk": {
     "Test_file": "ci/lava/iq-9075-evk/boot.yaml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-iq-9075-evk.sh" },
     "Image_name": "iq-9075-evk",
     "Machine_name": "9075-evk",
     "Build_script": "ci/build.sh",
@@ -53,6 +55,7 @@
   "sm8750-mtp": {
     "Test_file": "ci/sm8750-mtp.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-sm8750-mtp.sh" },
     "Image_name": "sm8750-mtp",
     "Machine_name": "sm8750-mtp",
     "Build_script": "ci/build.sh",
@@ -63,6 +66,7 @@
   "kaanapali-mtp": {
     "Test_file": "ci/kaanapali-mtp.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-kaanapali-mtp.sh" },
     "Image_name": "kaanapali-mtp",
     "Machine_name": "kaanapali-mtp",
     "Build_script": "ci/build.sh",
@@ -73,6 +77,7 @@
   "glymur-crd": {
     "Test_file": "ci/glymur-crd.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-glymur-crd.sh" },
     "Image_name": "glymur-crd",
     "Machine_name": "glymur-crd",
     "Build_script": "ci/build.sh",
@@ -83,6 +88,7 @@
   "iq-615-evk": {
     "Test_file": "ci/iq-615-evk.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-iq-615-evk.sh" },
     "Image_name": "iq-615-evk",
     "Machine_name": "iq-615-evk",
     "Build_script": "ci/build.sh",
@@ -93,6 +99,7 @@
   "shikra-evk": {
     "Test_file": "ci/shikra-evk.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-shikra-evk.sh" },
     "Image_name": "shikra-evk",
     "Machine_name": "shikra-evk",
     "Build_script": "ci/build.sh",
@@ -103,6 +110,7 @@
   "nord-rrd": {
     "Test_file": "ci/nord-rrd.yml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
+    "Repo_SDK_names": { "audioreach-kernel": "sdk-nord-rrd.sh" },
     "Image_name": "nord-rrd",
     "Machine_name": "nord-rrd",
     "Build_script": "ci/build.sh",
