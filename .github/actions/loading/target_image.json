@@ -21,7 +21,7 @@
     "Disabled_repos": []
   },
   "8275-evk": {
-    "Test_file": "ci/lava/iq-8275-evk/boot.yaml~",
+    "Test_file": "ci/lava/iq-8275-evk/boot.yaml",
     "SDK_name": "sdk-rb3gen2-core-kit.sh",
     "Repo_SDK_names": { "audioreach-kernel": "sdk-iq-8275-evk.sh" },
     "Image_name": "iq-8275-evk",
