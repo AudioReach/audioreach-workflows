@@ -63,6 +63,10 @@ on:
         required: false
         type: string
         default: LAVA tests
+    secrets:
+      LAVATOKEN:
+        description: Token of the LAVA server that gets the test jobs
+        required: true
 
 jobs:
   report_pending:
