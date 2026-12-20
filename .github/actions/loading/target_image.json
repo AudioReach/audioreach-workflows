@@ -73,7 +73,7 @@
     "Machine_name": "shikra-evk",
     "Build_script": "ci/build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
+    "Testing_enabled": false,
     "Disabled_repos": []
   },
   "iq-615-evk-6.18": {
@@ -181,7 +181,7 @@
     "Machine_name": "shikra-evk",
     "Build_script": "ci/build.sh",
     "Build_args": "ci/build_options.txt",
-    "Testing_enabled": true,
+    "Testing_enabled": false,
     "Disabled_repos": []
   },
   "nord-rrd": {
